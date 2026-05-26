@@ -1,0 +1,40 @@
+version: 0.2
+
+env:
+  variables:
+    TF_WORKSPACE: "dev"
+    TF_VAR_FILE: "envs/dev.tfvars"
+
+phases:
+  install:
+    commands:
+      - echo "Installing Terraform"
+      - yum install -y yum-utils
+      - yum-config-manager --add-repo https://rpm.releases.hashicorp.com/AmazonLinux/hashicorp.repo
+      - yum install -y terraform
+      - terraform version
+
+  pre_build:
+    commands:
+      - echo "Current directory"
+      - pwd
+      - echo "Files in repo"
+      - ls -la
+      - echo "Initializing Terraform"
+      - terraform init
+      - echo "Selecting Terraform workspace"
+      - terraform workspace select $TF_WORKSPACE || terraform workspace new $TF_WORKSPACE
+      - echo "Checking format"
+      - terraform fmt -check -recursive
+      - echo "Validating Terraform"
+      - terraform validate
+
+  build:
+    commands:
+      - echo "Running Terraform plan"
+      - terraform plan -var-file=$TF_VAR_FILE -out=tfplan
+
+  post_build:
+    commands:
+      - echo "Applying Terraform"
+      - terraform apply -auto-approve tfplan

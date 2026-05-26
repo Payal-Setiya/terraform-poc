@@ -1,0 +1,6 @@
+project_name       = "poc25-terraform"
+environment        = "prod"
+vpc_cidr           = "10.30.0.0/16"
+public_subnet_cidr = "10.30.1.0/24"
+instance_type      = "t3.small"
+app_bucket_name    = "poc25-terraform-prod-app-bucket-payal"
