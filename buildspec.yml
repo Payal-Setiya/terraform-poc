@@ -22,8 +22,8 @@ phases:
       - ls -la
       - echo "Initializing Terraform"
       - terraform init
-      - echo "Selecting Terraform workspace"
-      - terraform workspace select $TF_WORKSPACE || terraform workspace new $TF_WORKSPACE
+      - echo "Current workspace is controlled by IT_WORKSPACE"
+      - terraform workspace show
       - echo "Checking format"
       - terraform fmt -check -recursive
       - echo "Validating Terraform"
